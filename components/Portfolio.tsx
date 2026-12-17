@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import { PROJECTS } from '../src/constants/images';
+import { PROJECTS, Project } from '../src/constants/images';
 import SectionTitle from './SectionTitle';
 
 /*
@@ -22,6 +22,23 @@ const SLIDE_S = 1.05;
 const TONE = 'saturate(0.8) contrast(1.07) sepia(0.07)';
 const ON = `grayscale(0) brightness(0.96) ${TONE}`;
 const OFF = `grayscale(1) brightness(0.62) ${TONE}`;
+
+const Caption: React.FC<{ project: Project }> = ({ project }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] } }}
+    exit={{ opacity: 0, y: -8, transition: { duration: 0.25 } }}
+    className="min-w-0"
+  >
+    <span className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-brand-orange">
+      <svg width="10" height="10" viewBox="0 0 20 20" aria-hidden>
+        <path d="M20 10L0 20V0L20 10Z" fill="currentColor" />
+      </svg>
+      {project.event} · {project.year}
+    </span>
+    <h3 className="mt-2 truncate text-2xl font-extrabold tracking-tight text-brand-dark dark:text-white md:text-3xl">{project.stand}</h3>
+  </motion.div>
+);
 
 const Portfolio: React.FC = () => {
   const viewport = useRef<HTMLDivElement>(null);
@@ -162,7 +179,7 @@ const Portfolio: React.FC = () => {
               <motion.button
                 type="button"
                 key={i}
-                aria-label={isActive ? `Ver el proyecto ${(i % N) + 1} en pantalla completa` : `Ir al proyecto ${(i % N) + 1}`}
+                aria-label={isActive ? `Ver ${p.stand} (${p.event} ${p.year}) en pantalla completa` : `Ir a ${p.stand} (${p.event} ${p.year})`}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => {
                   if (swiped.current) {
@@ -183,7 +200,7 @@ const Portfolio: React.FC = () => {
               >
                 <motion.img
                   src={p.src}
-                  alt={`${p.kind} realizado por Control X`}
+                  alt={`Stand de ${p.stand} en ${p.event} ${p.year}, realizado por Control X`}
                   draggable={false}
                   loading={Math.abs(i - pos) <= 3 ? 'eager' : 'lazy'}
                   decoding="async"
@@ -205,14 +222,18 @@ const Portfolio: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Pie: número de foto, progreso y controles (sin nombres de marcas) */}
+      {/* Pie: stand, evento y año de la foto activa, progreso y controles */}
       <div className="container mx-auto px-6">
-        <div className="mt-8 flex items-center justify-between gap-6">
-          <p className="font-mono text-sm tabular-nums text-gray-500" aria-live="polite">
-            <span className="text-2xl font-bold text-brand-dark dark:text-white">{String(active + 1).padStart(2, '0')}</span>
-            <span className="ml-2 text-gray-400 dark:text-gray-600">/ {String(N).padStart(2, '0')}</span>
-          </p>
+        <div className="mt-8 flex items-end justify-between gap-6">
+          <div className="min-h-[4.5rem] min-w-0 flex-1" aria-live="polite">
+            <AnimatePresence mode="wait">
+              <Caption key={active} project={PROJECTS[active]} />
+            </AnimatePresence>
+          </div>
           <div className="flex flex-shrink-0 items-center gap-5">
+            <span className="hidden font-mono text-sm tabular-nums text-gray-500 sm:block">
+              {String(active + 1).padStart(2, '0')} <span className="text-gray-400 dark:text-gray-600">/ {String(N).padStart(2, '0')}</span>
+            </span>
             <button
               type="button"
               onClick={() => go(-1)}
@@ -237,7 +258,7 @@ const Portfolio: React.FC = () => {
             <button
               key={p.src}
               type="button"
-              aria-label={`Ir al proyecto ${i + 1}`}
+              aria-label={`Ir a ${p.stand} (${p.event} ${p.year})`}
               onClick={() => go(i - active)}
               className="group flex h-5 flex-1 items-center"
             >
@@ -270,7 +291,7 @@ const Portfolio: React.FC = () => {
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-xl md:p-12"
             role="dialog"
             aria-modal="true"
-            aria-label={`Proyecto ${lightbox + 1} de ${N}`}
+            aria-label={`${PROJECTS[lightbox].stand}, ${PROJECTS[lightbox].event} ${PROJECTS[lightbox].year}`}
           >
             <button type="button" className="absolute right-6 top-6 text-white/60 transition-colors hover:text-white" onClick={() => setLightbox(null)} aria-label="Cerrar">
               <X size={36} />
@@ -285,8 +306,14 @@ const Portfolio: React.FC = () => {
                 className="flex max-h-full flex-col items-center"
                 onClick={(e) => e.stopPropagation()}
               >
-                <img src={PROJECTS[lightbox].src} alt={`${PROJECTS[lightbox].kind} realizado por Control X`} className="max-h-[80vh] w-auto max-w-full object-contain" style={{ filter: ON }} />
-                <figcaption className="mt-5 flex w-full justify-end text-white">
+                <img src={PROJECTS[lightbox].src} alt={`Stand de ${PROJECTS[lightbox].stand} en ${PROJECTS[lightbox].event} ${PROJECTS[lightbox].year}, realizado por Control X`} className="max-h-[80vh] w-auto max-w-full object-contain" style={{ filter: ON }} />
+                <figcaption className="mt-5 flex w-full items-baseline justify-between gap-6 text-white">
+                  <span>
+                    <span className="block text-xs font-bold uppercase tracking-[0.25em] text-brand-orange">
+                      {PROJECTS[lightbox].event} · {PROJECTS[lightbox].year}
+                    </span>
+                    <span className="text-xl font-bold">{PROJECTS[lightbox].stand}</span>
+                  </span>
                   <span className="font-mono text-sm text-white/50">
                     {String(lightbox + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}
                   </span>

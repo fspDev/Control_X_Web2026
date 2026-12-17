@@ -8,6 +8,7 @@ import Stats from './components/Stats';
 import Services from './components/Services';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
+import Clients from './components/Clients';
 import Footer from './components/Footer';
 
 const App: React.FC<{ skipIntro?: boolean }> = ({ skipIntro = false }) => {
@@ -41,8 +42,9 @@ const App: React.FC<{ skipIntro?: boolean }> = ({ skipIntro = false }) => {
           <Hero />
           <About />
           <Stats />
-          <Services />
           <Portfolio />
+          <Clients />
+          <Services />
           <Contact />
         </main>
 

@@ -53,7 +53,7 @@ const Footer: React.FC = () => {
               <span className="text-sm uppercase tracking-[0.15em] font-bold text-brand-dark/60 dark:text-white/70 group-hover:text-brand-orange dark:group-hover:text-white transition-colors">Instagram</span>
             </a>
             <a 
-              href="https://wa.me/543514888756" 
+              href="https://wa.me/5493513845610" 
               target="_blank" 
               rel="noopener noreferrer"
               className="group flex flex-col items-center gap-3"

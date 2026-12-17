@@ -5,7 +5,7 @@ import { scene } from './scene';
 import { FigureCard } from './FigureCard';
 
 /*
- * Fig. 4 — Set de TV con parrilla de luces motorizada (1 = 1 cm).
+ * Fig. 3 — Set de TV con parrilla de luces motorizada (1 = 1 cm).
  * La parrilla cuelga de dos motores de cadena montados en una viga de techo sobre dos torres.
  * Baja a 1,70 m para cargar y enfocar los tachos, y sube a 3,00 m para la grabación.
  *
@@ -256,7 +256,7 @@ const StageFigure: React.FC = () => {
       className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
     >
       <FigureCard
-        fig="Fig. 4"
+        fig="Fig. 3"
         title="Set de TV"
         hint="Clic: subir / bajar parrilla"
         readout={readout}

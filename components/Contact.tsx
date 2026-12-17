@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Send } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, MessageCircle } from 'lucide-react';
 import SectionTitle from './SectionTitle';
 
 const Contact: React.FC = () => {
@@ -41,6 +41,16 @@ const Contact: React.FC = () => {
                   <p className="text-gray-500 dark:text-gray-400">+54 351 488-8756</p>
                 </div>
               </div>
+
+              <a href="https://wa.me/5493513845610" target="_blank" rel="noopener noreferrer" className="flex items-start space-x-4 group">
+                <div className="p-3 bg-brand-gray dark:bg-zinc-800 rounded-full group-hover:bg-brand-orange group-hover:text-white dark:text-white transition-colors duration-300">
+                  <MessageCircle size={24} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-lg text-brand-dark dark:text-white">WhatsApp</h4>
+                  <p className="text-gray-500 dark:text-gray-400 group-hover:text-brand-orange transition-colors">+54 9 351 384-5610</p>
+                </div>
+              </a>
 
               <div className="flex items-start space-x-4 group cursor-pointer">
                 <div className="p-3 bg-brand-gray dark:bg-zinc-800 rounded-full group-hover:bg-brand-orange group-hover:text-white dark:text-white transition-colors duration-300">

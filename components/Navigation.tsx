@@ -35,8 +35,8 @@ const Navigation: React.FC = () => {
   const navLinks = [
     { name: 'Inicio', href: '#hero' },
     { name: 'Empresa', href: '#about' },
-    { name: 'Servicios', href: '#services' },
     { name: 'Proyectos', href: '#portfolio' },
+    { name: 'Servicios', href: '#services' },
     { name: 'Contacto', href: '#contact' },
   ];
 

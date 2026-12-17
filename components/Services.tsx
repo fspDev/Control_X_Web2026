@@ -3,13 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Store,
   PenTool,
-  ShoppingBag,
-  Tag
+  Tag,
+  MonitorSmartphone
 } from 'lucide-react';
 import SectionTitle from './SectionTitle';
 import StandFigure from './figures/StandFigure';
 import PopFigure from './figures/PopFigure';
-import ShowcaseFigure from './figures/ShowcaseFigure';
+import KioskFigure from './figures/KioskFigure';
 import StageFigure from './figures/StageFigure';
 
 interface ServiceItem {
@@ -22,9 +22,9 @@ interface ServiceItem {
 
 const services: ServiceItem[] = [
   { icon: Store, title: "Diseño y construcción de Stands", description: "Soluciones de impacto para ferias y exposiciones.", figure: StandFigure },
-  { icon: Tag, title: "Material POP", description: "Publicidad en el punto de venta estratégica.", figure: PopFigure },
-  { icon: ShoppingBag, title: "Exhibidores", description: "Mobiliario para destacar productos.", figure: ShowcaseFigure },
+  { icon: Tag, title: "Material POP y exhibidores", description: "Publicidad estratégica y mobiliario para destacar productos en el punto de venta.", figure: PopFigure },
   { icon: PenTool, title: "Escenografías", description: "Ambientaciones temáticas para eventos y TV.", figure: StageFigure },
+  { icon: MonitorSmartphone, title: "Soluciones digitales interactivas", description: "Desarrollo de apps para TV táctil tipo kiosco: contenidos interactivos para stands, locales y eventos.", figure: KioskFigure },
 ];
 
 const containerVariants = {

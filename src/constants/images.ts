@@ -47,33 +47,33 @@ export interface Project {
   /** Tamaño real de la foto optimizada: el carrusel respeta su proporción. */
   w: number;
   h: number;
-  client: string;
-  kind: string;
+  /** Stand (cliente), evento y año, tal como figuran en el nombre de cada foto. */
+  stand: string;
+  event: string;
+  year: string;
 }
 
-// Selección de E:\FOTOS\WEB (una foto por proyecto, stands terminados), optimizada a 1600 px.
-const P = (file: string, w: number, h: number, client: string, kind: string): Project => ({
+// Fotos de D:\Desktop\Carrousel, optimizadas a 1600 px. Ordenadas para no repetir cliente seguido.
+const P = (file: string, w: number, h: number, stand: string, event: string, year: string): Project => ({
   src: `${BASE}assets/images/proyectos/${file}.jpg`,
   w,
   h,
-  client,
-  kind,
+  stand,
+  event,
+  year,
 });
 
 export const PROJECTS: Project[] = [
-  P('johnnie-walker', 960, 1280, 'Johnnie Walker', 'Estructura con pantallas LED'),
-  P('csh', 1600, 1205, 'CSH', 'Stand'),
-  P('tecnoimagen', 1600, 1205, 'Tecnoimagen', 'Stand'),
-  P('neodent', 960, 1280, 'Neodent', 'Stand'),
-  P('aaoc-oncologia', 1156, 867, 'AAOC · Congreso de Oncología Clínica 2025', 'Corpóreo iluminado'),
-  P('communication-partner', 1280, 963, 'Communication Partner', 'Stand'),
-  P('astrazeneca', 960, 1280, 'AstraZeneca', 'Stand'),
-  P('covidex', 1600, 1200, 'Covidex', 'Stand'),
-  P('vetanco', 1600, 1200, 'Vetanco', 'Stand'),
-  P('nutrifarms', 1200, 1600, 'Nutrifarms', 'Stand'),
-  P('eczane', 1600, 1200, 'Laboratorio Eczane', 'Stand'),
-  P('brox', 1600, 900, 'Brox', 'Espacio de marca'),
-  P('aaoc-acreditaciones', 1600, 900, 'AAOC · Post Chicago 2026', 'Acreditaciones'),
+  P('ceva-irac-2026', 1600, 1067, 'Ceva', 'IRAC', '2026'),
+  P('capemi-expo-mecanica-2026', 1280, 814, 'Capemi', 'Expo Mecánica', '2026'),
+  P('dayco-expo-mecanica-2026', 1280, 960, 'Dayco', 'Expo Mecánica', '2026'),
+  P('johnnie-walker-cosquin-rock-2026', 960, 1280, 'Johnnie Walker', 'Cosquín Rock', '2026'),
+  P('cluster-cordoba-aog-2026', 1600, 1205, 'Clúster Córdoba', 'AOG', '2026'),
+  P('tecnoimagen-cadi-2024', 1280, 720, 'Tecnoimagen', 'CADI', '2024'),
+  P('capemi-expo-mecanica-2026-02', 1280, 960, 'Capemi', 'Expo Mecánica', '2026'),
+  P('von-franken-irac-2026', 1600, 1280, 'Von Franken', 'IRAC', '2026'),
+  P('dayco-expo-mecanica-2026-02', 1280, 960, 'Dayco', 'Expo Mecánica', '2026'),
+  P('astrazeneca-aaoc-2023', 1600, 900, 'AstraZeneca', 'AAOC', '2023'),
 ];
 
 // Helper para obtener la url activa
